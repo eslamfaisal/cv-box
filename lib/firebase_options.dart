@@ -17,7 +17,10 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      return web;
+      throw UnsupportedError(
+        'DefaultFirebaseOptions have not been configured for web - '
+        'you can reconfigure this by running the FlutterFire CLI again.',
+      );
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -46,30 +49,24 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCSqv8GaEyREeS0Z_3mgl4XLp-OKvn8Q3Q',
-    appId: '1:225444376351:web:a086db384130a457618a2a',
-    messagingSenderId: '225444376351',
-    projectId: 'cvboxapp-4ea74',
-    authDomain: 'cvboxapp-4ea74.firebaseapp.com',
-    storageBucket: 'cvboxapp-4ea74.firebasestorage.app',
-    measurementId: 'G-J1F1KSHZE4',
-  );
-
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBore4iuMROTmtt1zFEvzLrMPixrxYkQ84',
-    appId: '1:225444376351:android:99d1535ff0caf304618a2a',
-    messagingSenderId: '225444376351',
-    projectId: 'cvboxapp-4ea74',
-    storageBucket: 'cvboxapp-4ea74.firebasestorage.app',
+    apiKey: 'AIzaSyC_hCQVk7rObpdEEsfxeh7J1LxyIP22jkE',
+    appId: '1:126947925179:android:ca220a4a490614b71add9e',
+    messagingSenderId: '126947925179',
+    projectId: 'cvbox-6ac06',
+    databaseURL: 'https://cvbox-6ac06.firebaseio.com',
+    storageBucket: 'cvbox-6ac06.appspot.com',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAxsd6o2-3EHyQ5UW9GfHLzI0bAu4jAmu4',
-    appId: '1:225444376351:ios:0ddac661b4e8d925618a2a',
-    messagingSenderId: '225444376351',
-    projectId: 'cvboxapp-4ea74',
-    storageBucket: 'cvboxapp-4ea74.firebasestorage.app',
+    apiKey: 'AIzaSyAOGQVsGYxmmApUyLpPam1igcGSxQn1_K0',
+    appId: '1:126947925179:ios:b1481acad17c5be31add9e',
+    messagingSenderId: '126947925179',
+    projectId: 'cvbox-6ac06',
+    databaseURL: 'https://cvbox-6ac06.firebaseio.com',
+    storageBucket: 'cvbox-6ac06.appspot.com',
+    androidClientId: '126947925179-8r26ddhmmva855bpl0okq1gsrg2jpfl6.apps.googleusercontent.com',
+    iosClientId: '126947925179-lmvk5rjjdhjg36is75cdu0nrcqgtrjbb.apps.googleusercontent.com',
     iosBundleId: 'store.cvbox.cvBox',
   );
 }

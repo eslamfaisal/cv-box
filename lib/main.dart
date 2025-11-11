@@ -1,9 +1,9 @@
 import 'package:cv_box/core/di.dart';
+import 'package:cv_box/core/go_route/router.dart' as AppRouter;
 import 'package:cv_box/core/theme/app_theme.dart';
 import 'package:cv_box/feature/auth/domain/usecases/is_logged_in.dart';
 import 'package:cv_box/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:cv_box/feature/splash/cubit/splash_cubit.dart';
-import 'package:cv_box/feature/splash/pages/splash.dart';
 import 'package:cv_box/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -30,12 +30,12 @@ class App extends StatelessWidget {
         ),
         BlocProvider(create: (context) => sl<AuthCubit>()),
       ],
-      child: MaterialApp(
+      child: MaterialApp.router(
         themeMode: ThemeMode.system,
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         debugShowCheckedModeBanner: false,
-        home: const SplashPage(),
+        routerConfig: AppRouter.router,
       ),
     );
   }

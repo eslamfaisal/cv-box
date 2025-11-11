@@ -1,1 +1,34 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"cvboxapp-4ea74","appId":"1:225444376351:android:99d1535ff0caf304618a2a","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"cvboxapp-4ea74","configurations":{"android":"1:225444376351:android:99d1535ff0caf304618a2a","ios":"1:225444376351:ios:0ddac661b4e8d925618a2a","web":"1:225444376351:web:a086db384130a457618a2a"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "cvbox-6ac06",
+          "appId": "1:126947925179:android:ca220a4a490614b71add9e",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "cvbox-6ac06",
+          "configurations": {
+            "android": "1:126947925179:android:ca220a4a490614b71add9e",
+            "ios": "1:126947925179:ios:b1481acad17c5be31add9e"
+          }
+        }
+      }
+    }
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": true
+    },
+    "singleProjectMode": true
+  }
+}

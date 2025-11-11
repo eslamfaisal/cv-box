@@ -1,15 +1,13 @@
 class UserCreationReq {
-  String?  firstName;
-  String?  lastName;
-  String  email;
-  String  password;
-  String?  image ;
+  String? name;
+  String email;
+  String password;
+  String? image;
 
   UserCreationReq({
-    required this.firstName,
+    required this.name,
     required this.email,
-    required this.lastName,
-    required this.password
-    , required this.image
+    required this.password,
+    required this.image,
   });
 }

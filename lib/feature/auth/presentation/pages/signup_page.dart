@@ -52,8 +52,7 @@ class _SignupPageState extends State<SignupPage> {
     if (_formKey.currentState!.validate()) {
       context.read<AuthCubit>().signUp(
         UserCreationReq(
-          firstName: _nameCon.text,
-          lastName: '',
+          name: _nameCon.text,
           email: _emailCon.text,
           image: '',
           password: _passwordCon.text,

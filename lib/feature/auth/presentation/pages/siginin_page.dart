@@ -1,13 +1,11 @@
-import 'package:cv_box/core/navigator/app_navigator.dart';
+import 'package:cv_box/core/go_route/app_routes.dart';
 import 'package:cv_box/feature/auth/presentation/cubit/auth_state.dart';
-import 'package:cv_box/feature/auth/presentation/pages/forget_password_page.dart.dart';
-import 'package:cv_box/feature/auth/presentation/pages/signup_page.dart';
-import 'package:cv_box/feature/home/home.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:cv_box/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:cv_box/feature/auth/data/models/user_signin_req.dart';
+import 'package:go_router/go_router.dart';
 
 class SigninPage extends StatefulWidget {
   const SigninPage({super.key});
@@ -103,7 +101,7 @@ class _SigninPageState extends State<SigninPage> {
                 BlocListener<AuthCubit, AuthState>(
                   listener: (context, state) {
                     if (state is SigninSuccess) {
-                      AppNavigator.pushAndRemove(context, HomePage());
+                      context.go(AppRoutes.home);
                     } else if (state is SigninFailure) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
@@ -139,16 +137,14 @@ class _SigninPageState extends State<SigninPage> {
                 const SizedBox(height: 16),
                 TextButton(
                   onPressed: () {
-                    // Navigate to Sign Up page
-                    AppNavigator.push(context, SignupPage());
+                    context.go(AppRoutes.signup);
                   },
                   child: const Text("Don't have an account? Sign Up"),
                 ),
                 const SizedBox(height: 16),
                 TextButton(
                   onPressed: () {
-                    // Handle forgot password
-                    AppNavigator.push(context, ForgetPasswordPage());
+                    context.go(AppRoutes.forgetPassword);
                   },
                   child: const Text("Forgot Password?"),
                 ),

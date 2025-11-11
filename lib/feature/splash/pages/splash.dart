@@ -1,11 +1,10 @@
 import 'package:cv_box/core/constants/app_colors.dart';
-import 'package:cv_box/core/navigator/app_navigator.dart';
-import 'package:cv_box/feature/auth/presentation/pages/siginin_page.dart';
-import 'package:cv_box/feature/home/home.dart';
+import 'package:cv_box/core/go_route/app_routes.dart';
 import 'package:cv_box/feature/splash/cubit/splash_cubit.dart';
 import 'package:cv_box/feature/splash/cubit/splash_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
@@ -15,21 +14,25 @@ class SplashPage extends StatelessWidget {
     return BlocListener<SplashCubit, SplashState>(
       listener: (context, state) {
         if (state is UnAuthenticated) {
-          AppNavigator.pushReplacement(context, SigninPage());
+          context.go(AppRoutes.signin);
         }
         if (state is Authenticated) {
-          AppNavigator.pushReplacement(context, const HomePage());
+          context.go(AppRoutes.home);
         }
       },
       child: Scaffold(
         backgroundColor: AppColors.primary,
-        body: Center(child: Column(
-          children: [
-            CircularProgressIndicator(),
-            SizedBox(height: 20,),
-            Text("loading...")
-          ],
-        )),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              //     Image(image: const AssetImage('assets/images/app_logo_12.png')),
+              const SizedBox(height: 32),
+
+              const CircularProgressIndicator(color: Colors.white),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -25,14 +25,14 @@ class AuthFirebaseServiceImpl extends AuthFirebaseService {
           );
 
       await FirebaseFirestore.instance
-          .collection('Users')
+          .collection('users')
           .doc(returnedData.user!.uid)
           .set({
-            'firstName': user.firstName ?? '',
-            'lastName': user.lastName ?? '',
+            'name': user.name,
             'email': user.email,
             'image': returnedData.user!.photoURL ?? '',
             'userId': returnedData.user!.uid,
+            'created_at': FieldValue.serverTimestamp(),
           });
 
       return const Right('Sign up was successfull');

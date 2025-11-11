@@ -2,7 +2,6 @@ import 'package:cv_box/feature/auth/data/models/user_signin_req.dart';
 import 'package:dartz/dartz.dart';
 import '../../domain/repository/auth_repository.dart';
 import '../data_source/auth_firebase_service.dart';
-import '../models/user.dart';
 import '../models/user_creation_req.dart';
 
 class AuthRepositoryImpl extends AuthRepository {
@@ -28,19 +27,6 @@ class AuthRepositoryImpl extends AuthRepository {
   @override
   Future<bool> isLoggedIn() async {
     return await _authFirebaseService.isLoggedIn();
-  }
-
-  @override
-  Future<Either> getUser() async {
-    var user = await _authFirebaseService.getUser();
-    return user.fold(
-      (error) {
-        return Left(error);
-      },
-      (data) {
-        return Right(UserModel.fromMap(data).toEntity());
-      },
-    );
   }
 
   @override

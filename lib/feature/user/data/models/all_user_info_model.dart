@@ -14,6 +14,7 @@ class AllUserInfoModel {
   final List<String> skills;
   final String? cvFileUrl;
   final String? cvFileName;
+  final String? linkedInUrl;
 
   final List<ExperienceModel> experienceHistory;
   final List<String> educationHistory;
@@ -30,6 +31,7 @@ class AllUserInfoModel {
     this.cvFileName,
     this.experienceHistory = const [],
     this.educationHistory = const [],
+    this.linkedInUrl,
   });
 
   factory AllUserInfoModel.fromTwoReads(
@@ -58,7 +60,54 @@ class AllUserInfoModel {
       educationHistory: List<String>.from(
         detailedUserInfo['educationHistory'] ?? [],
       ),
+      linkedInUrl: detailedUserInfo['linkedInUrl'],
     );
+  }
+
+  AllUserInfoModel copyWith({
+    BasicUserInfoModel? basicInfo,
+    String? summary,
+    String? phoneNumber,
+    String? email,
+    Timestamp? birthDate,
+    String? maritalStatus,
+    List<String>? skills,
+    String? cvFileUrl,
+    String? cvFileName,
+    List<ExperienceModel>? experienceHistory,
+    List<String>? educationHistory,
+    String? linkedInUrl,
+  }) {
+    return AllUserInfoModel(
+      basicInfo: basicInfo ?? this.basicInfo,
+      summary: summary ?? this.summary,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      email: email ?? this.email,
+      birthDate: birthDate ?? this.birthDate,
+      maritalStatus: maritalStatus ?? this.maritalStatus,
+      skills: skills ?? this.skills,
+      cvFileUrl: cvFileUrl ?? this.cvFileUrl,
+      cvFileName: cvFileName ?? this.cvFileName,
+      experienceHistory: experienceHistory ?? this.experienceHistory,
+      educationHistory: educationHistory ?? this.educationHistory,
+      linkedInUrl: linkedInUrl ?? this.linkedInUrl,
+    );
+  }
+
+  Map<String, dynamic> toHeavyMap() {
+    return {
+      'summary': summary,
+      'phoneNumber': phoneNumber,
+      'email': email,
+      'birthDate': birthDate,
+      'maritalStatus': maritalStatus,
+      'skills': skills,
+      'cvFileUrl': cvFileUrl,
+      'cvFileName': cvFileName,
+      'experienceHistory': experienceHistory.map((exp) => exp.toMap()).toList(),
+      'educationHistory': educationHistory,
+      'linkedInUrl': linkedInUrl,
+    };
   }
 }
 
@@ -95,5 +144,22 @@ class ExperienceModel {
       'startDate': startDate,
       'endDate': endDate,
     };
+  }
+
+  //copyWith method
+  ExperienceModel copyWith({
+    String? jobTitle,
+    String? companyName,
+    String? description,
+    Timestamp? startDate,
+    Timestamp? endDate,
+  }) {
+    return ExperienceModel(
+      jobTitle: jobTitle ?? this.jobTitle,
+      companyName: companyName ?? this.companyName,
+      description: description ?? this.description,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
   }
 }

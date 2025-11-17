@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:cv_box/feature/home/data/category_model.dart';
-import 'package:cv_box/feature/home/data/department_model.dart';
+import 'package:cv_box/feature/home/data/model/category_model.dart';
+import 'package:cv_box/feature/home/data/model/department_model.dart';
 import 'package:dartz/dartz.dart';
 
 abstract class HomeFirebaseService {

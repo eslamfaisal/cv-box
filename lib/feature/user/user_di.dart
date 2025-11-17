@@ -2,8 +2,8 @@ import 'package:get_it/get_it.dart';
 
 import 'package:cv_box/feature/user/data/user_firebase_service.dart';
 import 'package:cv_box/feature/user/data/user_repo_imp.dart';
-import 'package:cv_box/feature/user/domain/get_user_details_usecase.dart';
-import 'package:cv_box/feature/user/domain/get_user_usecase.dart';
+import 'package:cv_box/feature/user/domain/usecase/get_user_details_usecase.dart';
+import 'package:cv_box/feature/user/domain/usecase/get_user_usecase.dart';
 import 'package:cv_box/feature/user/domain/user_repo.dart';
 import 'package:cv_box/feature/user/presentation/cubit/user_cubit.dart';
 

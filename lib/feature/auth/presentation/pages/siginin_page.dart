@@ -137,14 +137,14 @@ class _SigninPageState extends State<SigninPage> {
                 const SizedBox(height: 16),
                 TextButton(
                   onPressed: () {
-                    context.go(AppRoutes.signup);
+                    context.push(AppRoutes.signup);
                   },
                   child: const Text("Don't have an account? Sign Up"),
                 ),
                 const SizedBox(height: 16),
                 TextButton(
                   onPressed: () {
-                    context.go(AppRoutes.forgetPassword);
+                    context.push(AppRoutes.forgetPassword);
                   },
                   child: const Text("Forgot Password?"),
                 ),

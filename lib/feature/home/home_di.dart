@@ -1,7 +1,7 @@
 import 'package:cv_box/feature/home/data/home_firebase_service.dart';
 import 'package:cv_box/feature/home/data/home_repo_imp.dart';
-import 'package:cv_box/feature/home/domain/get_category_usecase.dart';
-import 'package:cv_box/feature/home/domain/get_department_usecase.dart';
+import 'package:cv_box/feature/home/domain/usecase/get_category_usecase.dart';
+import 'package:cv_box/feature/home/domain/usecase/get_department_usecase.dart';
 import 'package:cv_box/feature/home/domain/home_repo.dart';
 import 'package:cv_box/feature/home/presentation/dep_cubit/department_cubit.dart';
 import 'package:cv_box/feature/home/presentation/home_cubit/home_cubit.dart';

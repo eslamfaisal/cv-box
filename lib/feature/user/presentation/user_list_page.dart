@@ -44,11 +44,9 @@ class _UserListPageState extends State<UserListPage> {
           children: [
             Builder(
               builder: (context) {
-                // الآن نحن نمرر الـ context الصحيح
                 return _buildSearchBar(context);
               },
             ),
-            // 2. الفلاتر والقائمة
             Expanded(
               child: BlocBuilder<UserCubit, UserState>(
                 buildWhen: (previous, current) {
@@ -58,23 +56,17 @@ class _UserListPageState extends State<UserListPage> {
                       current is UserInitial;
                 },
                 builder: (context, state) {
-                  // --- حالة التحميل ---
                   if (state is UserListLoading || state is UserInitial) {
                     return const Center(child: CircularProgressIndicator());
-                  }
-                  // --- حالة الخطأ ---
-                  else if (state is UserListError) {
+                  } else if (state is UserListError) {
                     return _buildErrorState(
                       context,
                       state.message,
                       widget.departmentId,
                     );
-                  }
-                  // --- حالة النجاح وعرض البيانات ---
-                  else if (state is UserListLoaded) {
+                  } else if (state is UserListLoaded) {
                     return Column(
                       children: [
-                        // 3. بناء فلتر المدينة (فقط إذا كان لدينا مدن متاحة)
                         if (state.availableCities.isNotEmpty)
                           _buildCityFilter(
                             context,
@@ -82,15 +74,12 @@ class _UserListPageState extends State<UserListPage> {
                             state.selectedCity,
                           ),
 
-                        // 4. التحقق من القائمة المفلترة (هل هي فارغة؟)
                         if (state.filteredUsers.isEmpty)
                           Expanded(
-                            // نستخدم Expanded لتوسيط الرسالة
                             child: Center(
                               child: Padding(
                                 padding: const EdgeInsets.all(24.0),
                                 child: Text(
-                                  // رسالة ذكية بناءً على سبب الفراغ
                                   (state.currentSearchQuery.isNotEmpty ||
                                           state.selectedCity != null)
                                       ? 'No experts match your filters.'
@@ -101,7 +90,6 @@ class _UserListPageState extends State<UserListPage> {
                             ),
                           )
                         else
-                          // 5. بناء قائمة المستخدمين
                           Expanded(
                             child: _buildExpertList(
                               context,
@@ -112,7 +100,6 @@ class _UserListPageState extends State<UserListPage> {
                     );
                   }
 
-                  // --- حالة غير متوقعة ---
                   return const SizedBox.shrink();
                 },
               ),
@@ -123,10 +110,8 @@ class _UserListPageState extends State<UserListPage> {
     );
   }
 
-  /// ودجت بناء شريط البحث
   Widget _buildSearchBar(BuildContext context) {
     return Padding(
-      // تعديل الـ padding ليناسب الفلتر الذي تحته
       padding: const EdgeInsets.fromLTRB(12.0, 12.0, 12.0, 0),
       child: TextField(
         controller: _searchController,
@@ -139,7 +124,6 @@ class _UserListPageState extends State<UserListPage> {
                   icon: const Icon(Icons.clear),
                   onPressed: () {
                     _searchController.clear();
-                    // استدعاء دالة الكيوبت الجديدة
                     context.read<UserCubit>().searchQueryChanged('');
                     FocusScope.of(context).unfocus(); // إخفاء الكيبورد
                   },
@@ -147,28 +131,24 @@ class _UserListPageState extends State<UserListPage> {
               : null,
         ),
         onChanged: (query) {
-          // لإعادة بناء الـ SuffixIcon (زر المسح)
           setState(() {});
-          // استدعاء دالة الكيوبت الجديدة مع كل تغيير
           context.read<UserCubit>().searchQueryChanged(query);
         },
       ),
     );
   }
 
-  /// ودجت بناء فلتر المدينة (القائمة المنسدلة)
   Widget _buildCityFilter(
     BuildContext context,
     List<String> cities,
     String? selectedCity,
   ) {
-    // إضافة خيار "كل المدن" كخيار افتراضي
     final dropdownItems = <String>['All Cities', ...cities];
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
       child: DropdownButtonFormField<String>(
-        value: selectedCity ?? 'All Cities', // القيمة المختارة حالياً
+        value: selectedCity ?? 'All Cities',
         decoration: InputDecoration(
           labelText: 'Filter by City',
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
@@ -181,9 +161,8 @@ class _UserListPageState extends State<UserListPage> {
           return DropdownMenuItem<String>(value: city, child: Text(city));
         }).toList(),
         onChanged: (newValue) {
-          // استدعاء دالة الكيوبت عند اختيار قيمة جديدة
           if (newValue == 'All Cities') {
-            context.read<UserCubit>().cityFilterChanged(null); // إلغاء الفلتر
+            context.read<UserCubit>().cityFilterChanged(null);
           } else {
             context.read<UserCubit>().cityFilterChanged(newValue);
           }
@@ -192,7 +171,6 @@ class _UserListPageState extends State<UserListPage> {
     );
   }
 
-  /// ودجت بناء حالة الخطأ
   Widget _buildErrorState(
     BuildContext context,
     String message,
@@ -212,7 +190,6 @@ class _UserListPageState extends State<UserListPage> {
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: () {
-                // إعادة المحاولة
                 context.read<UserCubit>().getUserList(departmentId);
               },
               child: const Text('Retry'),
@@ -223,7 +200,6 @@ class _UserListPageState extends State<UserListPage> {
     );
   }
 
-  /// ودجت بناء قائمة الخبراء (المستخدمين)
   Widget _buildExpertList(
     BuildContext context,
     List<BasicUserInfoModel> users,

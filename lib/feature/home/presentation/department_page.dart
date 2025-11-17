@@ -1,5 +1,5 @@
 import 'package:cv_box/core/di.dart';
-import 'package:cv_box/feature/home/data/department_model.dart';
+import 'package:cv_box/feature/home/data/model/department_model.dart';
 import 'package:cv_box/feature/home/presentation/dep_cubit/department_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -110,7 +110,6 @@ class DepartmentPage extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 8.0),
           child: Row(
             children: [
-              // Placeholder for the image/icon
               Container(
                 width: 50,
                 height: 50,

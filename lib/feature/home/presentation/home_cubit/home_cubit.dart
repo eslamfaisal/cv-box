@@ -1,5 +1,5 @@
-import 'package:cv_box/feature/home/data/category_model.dart';
-import 'package:cv_box/feature/home/domain/get_category_usecase.dart';
+import 'package:cv_box/feature/home/data/model/category_model.dart';
+import 'package:cv_box/feature/home/domain/usecase/get_category_usecase.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 

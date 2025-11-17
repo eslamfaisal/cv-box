@@ -1,3 +1,4 @@
+import 'package:cv_box/core/go_route/app_routes.dart';
 import 'package:cv_box/feature/auth/presentation/cubit/auth_state.dart';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:cv_box/feature/auth/presentation/cubit/auth_cubit.dart';
 
 import 'package:cv_box/feature/auth/data/models/user_creation_req.dart';
+import 'package:go_router/go_router.dart';
 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
@@ -158,13 +160,15 @@ class _SignupPageState extends State<SignupPage> {
                 const SizedBox(height: 32),
 
                 BlocListener<AuthCubit, AuthState>(
+                  listenWhen: (previous, current) {
+                    return current is SignupSuccess || current is SignupFailure;
+                  },
                   listener: (context, state) {
                     if (state is SignupSuccess) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text('Account created! Welcome ')),
                       );
-
-                      Navigator.of(context).pop();
+                      context.go(AppRoutes.home);
                     } else if (state is SignupFailure) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(

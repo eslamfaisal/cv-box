@@ -2,6 +2,7 @@ import 'package:cv_box/feature/auth/presentation/cubit/auth_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:cv_box/feature/auth/presentation/cubit/auth_cubit.dart';
+import 'package:go_router/go_router.dart';
 
 class ForgetPasswordPage extends StatefulWidget {
   const ForgetPasswordPage({super.key});
@@ -79,7 +80,6 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
                 ),
                 const SizedBox(height: 32),
 
-                // --- الاستماع والتغيير ---
                 BlocListener<AuthCubit, AuthState>(
                   listener: (context, state) {
                     if (state is SendPasswordResetEmailSuccess) {
@@ -90,7 +90,8 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
                           ),
                         ),
                       );
-                      Navigator.of(context).pop(); // العودة
+
+                      context.pop();
                     } else if (state is SendPasswordResetEmailFailure) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
@@ -101,7 +102,6 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
                     }
                   },
                   child: BlocBuilder<AuthCubit, AuthState>(
-                    // !! buildWhen: تصفية حالات ForgetPassword فقط !!
                     buildWhen: (previous, current) {
                       return current is SendPasswordResetEmailLoading ||
                           current is SendPasswordResetEmailFailure ||

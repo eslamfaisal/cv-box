@@ -1,4 +1,4 @@
-import 'package:cv_box/feature/home/data/department_model.dart';
+import 'package:cv_box/feature/home/data/model/department_model.dart';
 import 'package:cv_box/feature/home/domain/home_repo.dart';
 import 'package:dartz/dartz.dart';
 

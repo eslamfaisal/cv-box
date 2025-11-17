@@ -1,7 +1,9 @@
+import 'dart:developer';
+
 import 'package:cv_box/feature/user/data/models/all_user_info_model.dart';
 import 'package:cv_box/feature/user/data/models/basic_user_info_model.dart';
-import 'package:cv_box/feature/user/domain/get_user_details_usecase.dart';
-import 'package:cv_box/feature/user/domain/get_user_usecase.dart';
+import 'package:cv_box/feature/user/domain/usecase/get_user_details_usecase.dart';
+import 'package:cv_box/feature/user/domain/usecase/get_user_usecase.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 

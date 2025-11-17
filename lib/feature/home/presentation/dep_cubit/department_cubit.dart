@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:cv_box/feature/home/data/department_model.dart';
-import 'package:cv_box/feature/home/domain/get_department_usecase.dart';
+import 'package:cv_box/feature/home/data/model/department_model.dart';
+import 'package:cv_box/feature/home/domain/usecase/get_department_usecase.dart';
 import 'package:equatable/equatable.dart';
 
 part 'department_state.dart';

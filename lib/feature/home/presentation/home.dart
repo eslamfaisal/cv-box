@@ -1,8 +1,6 @@
-import 'dart:developer';
-
 import 'package:cv_box/core/di.dart';
 import 'package:cv_box/core/go_route/app_routes.dart';
-import 'package:cv_box/feature/home/data/category_model.dart';
+import 'package:cv_box/feature/home/data/model/category_model.dart';
 import 'package:cv_box/feature/home/presentation/home_cubit/home_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
